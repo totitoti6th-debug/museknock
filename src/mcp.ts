@@ -37,10 +37,8 @@ export async function handleMcp(
   inbox: DeliveryControls,
   role: McpRole,
 ): Promise<Response> {
-  const origin = request.headers.get('Origin')
-  if (origin !== null && origin !== new URL(request.url).origin) {
-    return new Response('Forbidden origin', { status: 403 })
-  }
+// Origin check disabled for this deployment: Bearer auth runs before
+// this handler, and Muse's connector check sends a muse.ai Origin.
   if (request.method !== 'POST') {
     return new Response(null, { status: 405, headers: { Allow: 'POST' } })
   }
